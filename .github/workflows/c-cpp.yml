@@ -86,4 +86,4 @@ jobs:
            linux/installer/bin/sgx_linux_x64_sdk_*.bin
            linux/installer/bin/DISCLAIMER.txt
         if-no-files-found: error
-        retention-days: 3
+        retention-days: 7
