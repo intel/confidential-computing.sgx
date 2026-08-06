@@ -1,9 +1,23 @@
 sgx-aesm-service (9.9.9.9-1) unstable; urgency=low
 
+  * Release v2.31
+    See https://github.com/intel/confidential-computing.sgx/releases/tag/sgx_2.31 for full release notes.
+
+  * Key changes:
+    1. `sgx-aesm-service` package no longer ships its own private copy of the uRTS
+       (`liburts_internal.so`). The package now depends on `libsgx-urts` of the same
+       version and uses the system-provided uRTS instead.
+       Packagers maintaining their own Intel SGX packaging must add the equivalent
+       dependency to their `sgx-aesm-service` package; the bundled library is gone.
+
+ -- Intel Confidential Computing Team <confidential.computing@intel.com>  Fri, 01 Jan 2100 00:00:00 +0000
+
+sgx-aesm-service (2.30.100.1-all1) unstable; urgency=low
+
   * Release v2.30
     See https://github.com/intel/confidential-computing.sgx/releases/tag/sgx_2.30 for full release notes.
 
- -- Intel Confidential Computing Team <confidential.computing@intel.com>  Fri, 01 Jan 2100 00:00:00 +0000
+ -- Intel Confidential Computing Team <confidential.computing@intel.com>  Fri, 31 Jul 2026 00:00:00 +0000
 
 sgx-aesm-service (2.29.100.1-all1) unstable; urgency=low
 

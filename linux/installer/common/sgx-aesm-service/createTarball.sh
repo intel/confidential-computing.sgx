@@ -33,11 +33,9 @@ python3 ${SCRIPT_DIR}/gen_source.py --bom=../licenses/BOM_license.txt --delivery
 
 # Create the tarball
 PCE_VERSION=$(awk '/PCE_VERSION/ {print $3}' ${ROOT_DIR}/common/inc/internal/se_version.h|sed 's/^\"\(.*\)\"$/\1/')
-URTS_VERSION=$(awk '/URTS_VERSION/ {print $3}' ${ROOT_DIR}/common/inc/internal/se_version.h|sed 's/^\"\(.*\)\"$/\1/')
 QE3_VERSION=$(awk '/QE3_VERSION/ {print $3}' ${ROOT_DIR}/external/dcap_source/QuoteGeneration/common/inc/internal/se_version.h|sed 's/^\"\(.*\)\"$/\1/')
 pushd ${INSTALL_PATH} &> /dev/null
 sed -i "s/PCE_VER=.*/PCE_VER=${PCE_VERSION}/" Makefile
-sed -i "s/URTS_VER=.*/URTS_VER=${URTS_VERSION}/" Makefile
 sed -i "s/QE3_VER=.*/QE3_VER=${QE3_VERSION}/" Makefile
 tar -zcvf ${TARBALL_NAME} *
 popd &> /dev/null

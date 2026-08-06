@@ -15,6 +15,7 @@ Group:          Development/System
 License:        BSD License
 URL:            https://github.com/intel/confidential-computing.sgx
 Source0:        %{name}-%{version}.tar.gz
+Requires:       libsgx-urts >= %{version}-%{release}
 
 %description
 Intel(R) Software Guard Extensions AESM Service
@@ -67,6 +68,17 @@ if [ -x %{_install_path}/cleanup.sh ]; then %{_install_path}/cleanup.sh; fi
 
 %changelog
 * @date@ Intel Confidential Computing Team <confidential.computing@intel.com> - @version@-1
+- Release v2.31
+  See https://github.com/intel/confidential-computing.sgx/releases/tag/sgx_2.31 for full release notes.
+
+- Key changes:
+  1. `sgx-aesm-service` package no longer ships its own private copy of the uRTS
+     (`liburts_internal.so`). The package now requires `libsgx-urts` of the same
+     version and uses the system-provided uRTS instead.
+     Packagers maintaining their own Intel SGX packaging must add the equivalent
+     dependency to their `sgx-aesm-service` package; the bundled library is gone.
+
+* Fri Jul 31 2026 Intel Confidential Computing Team <confidential.computing@intel.com> - 2.30.100.1-1
 - Release v2.30
   See https://github.com/intel/confidential-computing.sgx/releases/tag/sgx_2.30 for full release notes.
 

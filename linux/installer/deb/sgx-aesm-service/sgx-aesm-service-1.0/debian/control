@@ -8,7 +8,7 @@ Homepage: https://github.com/intel/confidential-computing.sgx
 
 Package: sgx-aesm-service
 Architecture: amd64
-Depends: ${shlibs:Depends}, ${misc:Depends}
+Depends: ${shlibs:Depends}, ${misc:Depends}, libsgx-urts (>= @dep_version@)
 Description: Intel(R) Software Guard Extensions AESM Service
 
 Package: libsgx-aesm-quote-ex-plugin

@@ -25,10 +25,6 @@ QAE_FULL_VER:= $(call ACQUIRE_DCAP_VERSION,QAE_VERSION)
 QAE_MAJOR_VER:=$(word 1,$(subst ., ,$(QAE_FULL_VER)))
 PCE_LOGIC_FULL_VER:= $(call ACQUIRE_DCAP_VERSION,PCE_WRAPPER_VERSION)
 PCE_LOGIC_MAJOR_VER:=$(word 1,$(subst ., ,$(PCE_LOGIC_FULL_VER)))
-# v-- uRTS now lives in sgx-enclave-runtime; kept here only for the AESM-private
-# liburts_internal.so -> libsgx_urts.so.$(URTS_MAJOR_VER) symlink below.
-URTS_FULL_VER:= $(call ACQUIRE_PSW_VERSION,URTS_VERSION)
-URTS_MAJOR_VER:=$(word 1,$(subst ., ,$(URTS_FULL_VER)))
 UAE_SERVICE_FULL_VER:= $(call ACQUIRE_PSW_VERSION,UAE_SERVICE_VERSION)
 UAE_SERVICE_MAJOR_VER:=$(word 1,$(subst ., ,$(UAE_SERVICE_FULL_VER)))
 QUOTE_EX_FULL_VER:= $(call ACQUIRE_PSW_VERSION,QUOTE_EX_VERSION)
@@ -208,8 +204,7 @@ install_$(AESM_SERVICE_PACKAGE): $(foreach PKG,$(AESM_SERVICE_PKGS),post_$(PKG))
 	ln -fs $(shell readlink -m $(USR_LIB_PATH)/libsgx_qe3.signed.so)
 	cd $(shell readlink -m $(DESTDIR)/$(AESM_PCE_PACKAGE)/$(SGX_INSTALL_PATH)/$(AESM_SERVICE_PACKAGE)/aesm)   && \
 	ln -fs $(shell readlink -m $(USR_LIB_PATH)/libsgx_pce.signed.so.$(PCE_MAJOR_VER))                         && \
-	ln -fs $(shell readlink -m $(USR_LIB_PATH)/libsgx_pce.signed.so)                                          && \
-	ln -fs liburts_internal.so libsgx_urts.so.$(URTS_MAJOR_VER)
+	ln -fs $(shell readlink -m $(USR_LIB_PATH)/libsgx_pce.signed.so)
 
 PHONY+=install_$(DCAP_PCCS_PACKAGE)
 install_$(DCAP_PCCS_PACKAGE): pre_$(DCAP_PCCS_PACKAGE) | $(PACKAGE_ROOT_PATH)
