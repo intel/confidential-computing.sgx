@@ -48,8 +48,11 @@ INCLUDE := -I$(LINUX_PSW_DIR)/ae/inc                   \
 SGXSIGN   := $(SGX_BIN_DIR)/sgx_sign
 EDGER8R   := $(SGX_BIN_DIR)/sgx_edger8r
 
-CXXFLAGS  += $(ENCLAVE_CXXFLAGS)
-CFLAGS    += $(ENCLAVE_CFLAGS)
+# Enclaves are freestanding and cannot link libgcov, so the instrumentation the
+# top-level buildenv.mk puts on CFLAGS/CXXFLAGS for COVERAGE=1 has to come back
+# off here - filtering ENCLAVE_LDFLAGS alone would leave undefined __gcov_*.
+CXXFLAGS  := $(filter-out $(COVERAGE_CXXFLAGS),$(CXXFLAGS)) $(ENCLAVE_CXXFLAGS)
+CFLAGS    := $(filter-out $(COVERAGE_CFLAGS),$(CFLAGS)) $(ENCLAVE_CFLAGS)
 
 LDTFLAGS  = -L$(SGX_LIB_DIR) -Wl,--whole-archive $(TRTSLIB) -Wl,--no-whole-archive \
             -Wl,--start-group $(EXTERNAL_LIB) -Wl,--end-group -Wl,--build-id       \

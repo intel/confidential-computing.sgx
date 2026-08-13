@@ -244,6 +244,13 @@ ifneq ($(MITIGATION_RET), 1)
     CXXFLAGS += $(CET_FLAGS)
 endif
 
+# Optional: the QA tests include this file from their own trees, where ROOT_DIR
+# is not the repository root and there is nothing to instrument.
+-include $(ROOT_DIR)/coverage.mk
+CFLAGS         += $(COVERAGE_CFLAGS)
+CXXFLAGS       += $(COVERAGE_CXXFLAGS)
+COMMON_LDFLAGS += $(COVERAGE_LDFLAGS)
+
 # Compiler and linker options for an Enclave
 #
 # We are using '--export-dynamic' so that `g_global_data_sim' etc.
@@ -254,7 +261,9 @@ endif
 # as `global' in the LD version script.
 ENCLAVE_CFLAGS   = -ffreestanding -nostdinc -fvisibility=hidden -fpie -fno-strict-overflow -fno-delete-null-pointer-checks
 ENCLAVE_CXXFLAGS = $(ENCLAVE_CFLAGS) -nostdinc++
-ENCLAVE_LDFLAGS  = $(ENC_LDFLAGS) $(COMMON_LDFLAGS) -Wl,-Bstatic -Wl,-Bsymbolic -Wl,--no-undefined \
+# Enclaves cannot link libgcov, so --coverage never belongs here even when the
+# untrusted part of the same build is instrumented.
+ENCLAVE_LDFLAGS  = $(ENC_LDFLAGS) $(filter-out --coverage,$(COMMON_LDFLAGS)) -Wl,-Bstatic -Wl,-Bsymbolic -Wl,--no-undefined \
                    -Wl,-pie,-eenclave_entry -Wl,--export-dynamic  \
                    -Wl,--defsym,__ImageBase=0
 

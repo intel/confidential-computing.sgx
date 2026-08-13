@@ -45,6 +45,19 @@ RDRAND_MAKEFILE := $(RDRAND_LIBDIR)/Makefile
 all: $(APPNAME) $(APPNAME_DEBUG) | $(BUILD_DIR)
 	$(CP) -r source/build/bin/* $|
 
+# Sequential on purpose: the test directories re-enter the shared gtest build.
+.PHONY: unittests
+unittests:
+	$(MAKE) -C test/common     all
+	$(MAKE) -C test/utils      all
+	$(MAKE) -C test/oal/linux  all
+
+.PHONY: test
+test:
+	$(MAKE) -C test/common     test
+	$(MAKE) -C test/utils      test
+	$(MAKE) -C test/oal/linux  test
+
 $(APPNAME): $(CPPMICROSERVICES) source/build/CMakeCache.txt RDRAND
 	$(MAKE) -C source/build
 	$(CP) $(CPPMICROSERVICES) source/build/bin/
@@ -86,6 +99,9 @@ $(BUILD_DIR):
 
 .PHONY: clean
 clean:
+	$(MAKE) -C test/common     clean
+	$(MAKE) -C test/utils      clean
+	$(MAKE) -C test/oal/linux  clean
 	@$(RM) -r source/build
 	@$(RM) -r $(CPPMICROSERVICES_DIR)/build
 	@$(RM) -r $(CPPMICROSERVICES_INSTALL)
@@ -98,4 +114,10 @@ endif
 rebuild:
 	$(MAKE) clean
 	$(MAKE) all
+
+# The unit tests link common/src too, so the report is anchored at the repo
+# root; coverage-report.mk defaults COV_ROOT there.
+# Last, not first: its `coverage` target would otherwise become the default
+# goal ahead of `all`.
+include $(TOP_DIR)/coverage-report.mk
 

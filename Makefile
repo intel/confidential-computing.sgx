@@ -646,3 +646,17 @@ distclean:
 	$(RM) -rf external/dcap_source/QuoteVerification/sgxssl/
 	git submodule deinit  --all -f
 	$(RM) -rf dcap-trunk external/dcap_source sdk
+
+# Repo-wide `test` and `coverage`. Included down here, not next to buildenv.mk:
+# the file defines a `coverage` target, which would become the default goal.
+include $(CURDIR)/coverage-report.mk
+
+# The root `all` only prints tips, so name the real product build.
+COV_GOALS := psw
+
+# Spelled out here rather than in the include: CI greps this file for the target.
+.PHONY: test
+test:
+# Discovery reads the git index, so a tree without one would pass silently.
+	@test -n "$(UT_DIRS)" || { echo "no directory declares a 'test' target"; exit 1; }
+	@set -e; for d in $(UT_DIRS); do echo "=== test: $$d"; $(MAKE) -C $$d test; done
