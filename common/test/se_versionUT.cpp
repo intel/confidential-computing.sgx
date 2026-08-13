@@ -67,11 +67,10 @@ TEST(SeVersion, StrfileverAgreesWithTheDeclaredFields)
     EXPECT_TRUE(IsWellFormedVersion(actual)) << actual;
 }
 
+// URTS_VERSION and ENCLAVE_COMMON_VERSION moved out with the SDK submodule split.
 TEST(SeVersion, ComponentVersionsAreWellFormed)
 {
     EXPECT_TRUE(IsWellFormedVersion(UAE_SERVICE_VERSION)) << UAE_SERVICE_VERSION;
-    EXPECT_TRUE(IsWellFormedVersion(URTS_VERSION)) << URTS_VERSION;
-    EXPECT_TRUE(IsWellFormedVersion(ENCLAVE_COMMON_VERSION)) << ENCLAVE_COMMON_VERSION;
     EXPECT_TRUE(IsWellFormedVersion(QUOTE_EX_VERSION)) << QUOTE_EX_VERSION;
     EXPECT_TRUE(IsWellFormedVersion(PCE_VERSION)) << PCE_VERSION;
 }
