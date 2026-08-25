@@ -20,4 +20,7 @@
 
 #define PCE_VERSION               "1.27.100.1"
 
+// Minimum AE wrapper (libsgx-qe3-logic, libsgx-pce-logic) version required by SGX packages.
+#define MIN_AE_WRAPPER_VERSION  "1.27"
+
 #endif

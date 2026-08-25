@@ -17,6 +17,12 @@ source ${LINUX_INSTALLER_COMMON_AESM_SERVICE_DIR}/installConfig
 DEB_FOLDER=${AESM_SERVICE_PACKAGE_NAME}-${AESM_SERVICE_VERSION}
 
 SGX_VERSION=$(awk '/STRFILEVER/ {print $3}' ${ROOT_DIR}/common/inc/internal/se_version.h|sed 's/^\"\(.*\)\"$/\1/')
+if [[ -z "${MIN_QE3_LOGIC_VER}" || -z "${MIN_PCE_LOGIC_VER}" ]]; then
+    MIN_AE_WRAPPER_VER=$(awk '$2 == "MIN_AE_WRAPPER_VERSION" {print substr($3, 2, length($3) - 2);}' ${ROOT_DIR}/common/inc/internal/se_version.h)
+    [[ -n "${MIN_AE_WRAPPER_VER}" ]] || { echo "ERROR: Failed to read MIN_AE_WRAPPER_VERSION from se_version.h" >&2; exit 1; }
+    MIN_QE3_LOGIC_VER=${MIN_QE3_LOGIC_VER:-${MIN_AE_WRAPPER_VER}}
+    MIN_PCE_LOGIC_VER=${MIN_PCE_LOGIC_VER:-${MIN_AE_WRAPPER_VER}}
+fi
 DEB_BUILD_FOLDER=${AESM_SERVICE_PACKAGE_NAME}-${SGX_VERSION}
 
 PACKAGE_NAMES[0]=${AESM_SERVICE_PACKAGE_NAME}
@@ -91,6 +97,8 @@ update_version() {
     sed -i "0,/${INS_VERSION}/s//${FULL_VERSION}/" debian/changelog
     sed -i "0,/${INS_DATE}/s//$(date -u +"%a, %d %b %Y %H:%M:%S +0000")/" debian/changelog
     sed -i "s/@dep_version@/${FULL_VERSION}/g" debian/control
+    sed -i "s/@dep_qe3_logic_ver@/${MIN_QE3_LOGIC_VER}/g" debian/control
+    sed -i "s/@dep_pce_logic_ver@/${MIN_PCE_LOGIC_VER}/g" debian/control
     popd
 }
 

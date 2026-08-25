@@ -58,6 +58,16 @@ LINUX_UNITTESTS       := $(ROOT_DIR)/unittests
 DCAP_DIR              := $(LINUX_EXTERNAL_DIR)/dcap_source
 SE_VERSION_FILE       := $(COMMON_DIR)/inc/internal/se_version.h
 SGX_VERSION           := $(call get_full_version,STRFILEVER)
+# Minimum AE wrapper (libsgx-qe3-logic, libsgx-pce-logic) version required by
+# SGX packages; overridable individually on the command line
+# (e.g. make MIN_QE3_LOGIC_VER=1.28 or make MIN_PCE_LOGIC_VER=1.28).
+# Exported so that installer build.sh scripts inherit them and skip the awk fallback.
+MIN_AE_WRAPPER_VER    := $(call get_full_version,MIN_AE_WRAPPER_VERSION)
+MIN_QE3_LOGIC_VER     ?= $(MIN_AE_WRAPPER_VER)
+MIN_PCE_LOGIC_VER     ?= $(MIN_AE_WRAPPER_VER)
+
+export MIN_QE3_LOGIC_VER
+export MIN_PCE_LOGIC_VER
 
 CP    := cp -f
 LN    := ln -sf

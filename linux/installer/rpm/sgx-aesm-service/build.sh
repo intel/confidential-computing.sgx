@@ -19,6 +19,12 @@ if [ "${LINUX_OS_ID}" = "clear-linux-os" ]; then
 fi
 
 SGX_VERSION=$(awk '/STRFILEVER/ {print $3}' ${ROOT_DIR}/common/inc/internal/se_version.h|sed 's/^\"\(.*\)\"$/\1/')
+if [[ -z "${MIN_QE3_LOGIC_VER}" || -z "${MIN_PCE_LOGIC_VER}" ]]; then
+    MIN_AE_WRAPPER_VER=$(awk '$2 == "MIN_AE_WRAPPER_VERSION" {print substr($3, 2, length($3) - 2);}' ${ROOT_DIR}/common/inc/internal/se_version.h)
+    [[ -n "${MIN_AE_WRAPPER_VER}" ]] || { echo "ERROR: Failed to read MIN_AE_WRAPPER_VERSION from se_version.h" >&2; exit 1; }
+    MIN_QE3_LOGIC_VER=${MIN_QE3_LOGIC_VER:-${MIN_AE_WRAPPER_VER}}
+    MIN_PCE_LOGIC_VER=${MIN_PCE_LOGIC_VER:-${MIN_AE_WRAPPER_VER}}
+fi
 PACKAGE_NAMES[0]=${AESM_SERVICE_PACKAGE_NAME}
 PACKAGE_NAMES[1]=${AE_PCE_PACKAGE_NAME}
 PACKAGE_NAMES[2]=${AESM_ECDSA_PACKAGE_NAME}
@@ -62,6 +68,8 @@ update_spec() {
         sed -i "s#@version@#${SGX_VERSION}#" SPECS/${PACKAGE_NAME}.spec
         sed -i "s#@date@#${changelog_date}#" SPECS/${PACKAGE_NAME}.spec
         sed -i "s#@install_path@#${AESM_SERVICE_PACKAGE_PATH}/${AESM_SERVICE_PACKAGE_NAME}#" SPECS/${PACKAGE_NAME}.spec
+        sed -i "s#@dep_qe3_logic_ver@#${MIN_QE3_LOGIC_VER}#" SPECS/${PACKAGE_NAME}.spec
+        sed -i "s#@dep_pce_logic_ver@#${MIN_PCE_LOGIC_VER}#" SPECS/${PACKAGE_NAME}.spec
         if [ "${min_version}" != "${cur_version}" ]; then
             sed -i "s#^Recommends:#Requires:  #" SPECS/${PACKAGE_NAME}.spec
         fi

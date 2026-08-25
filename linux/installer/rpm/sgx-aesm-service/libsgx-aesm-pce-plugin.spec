@@ -12,7 +12,7 @@ Version:        @version@
 Release:        1%{?dist}
 Summary:        PCE Plugin for Intel(R) Software Guard Extensions AESM Service
 Group:          Development/System
-Requires:       sgx-aesm-service >= %{version}-%{release} libsgx-pce-logic >= 1.27 libsgx-ae-pce >= %{version}-%{release}
+Requires:       sgx-aesm-service >= %{version}-%{release} libsgx-pce-logic >= @dep_pce_logic_ver@ libsgx-ae-pce >= %{version}-%{release}
 
 License:        BSD License
 URL:            https://github.com/intel/linux-sgx
