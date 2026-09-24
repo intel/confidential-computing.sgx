@@ -57,5 +57,11 @@ python3 ${common_dir}/gen_source/copy_source.py                         \
       --dst-path ${tarball_dir}                                         \
       --cleanup
 
+# Drop the submodule ".git" gitlinks: they point into the superproject's
+# .git/modules tree that is absent from the tarball, so the SDK's patch tooling
+# would abort with "not a git repository" on the already-applied patch. The
+# .sgx_patched stamps are kept because protobuf's cmake refuses to build without them.
+find ${tarball_dir} -name .git -type f -delete
+
 tar -zcvf ${tarball}.tar.gz -C ${cur_dir} ${tarball}
 rm -fr ${tarball_dir}
