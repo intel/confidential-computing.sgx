@@ -179,8 +179,14 @@ endif
 
 
 CET_FLAGS :=
+# Link-time companion to CET_FLAGS: forces the psABI CET property (IBT + SHSTK)
+# into the output .note.gnu.property regardless of the input objects, so the
+# shipped untrusted binaries always advertise CET (see the COMMON_LDFLAGS use
+# below for why the compile-time -fcf-protection alone is not enough).
+CET_LDFLAGS :=
 ifeq ($(CC_NO_LESS_THAN_8), 1)
     CET_FLAGS += -fcf-protection
+    CET_LDFLAGS += -Wl,-z,ibt -Wl,-z,shstk
 endif
 
 CFLAGS   += $(COMMON_FLAGS)
@@ -261,6 +267,23 @@ CFLAGS         += $(COVERAGE_CFLAGS)
 CXXFLAGS       += $(COVERAGE_CXXFLAGS)
 COMMON_LDFLAGS += $(COVERAGE_LDFLAGS)
 
+# Force the CET property at link time on the untrusted binaries. -fcf-protection
+# only marks our own objects; the linker's psABI AND-merge still drops IBT/SHSTK
+# from the final note whenever *any* input lacks the property - e.g. an
+# un-instrumented third-party static lib (librdrand, ittnotify) or a glibc CRT
+# startup object that the distro did not CET-mark. Whether that happens varies by
+# toolchain (glibc CRT marking, and the binutils x86-used-note default that
+# stamps a property-only note onto un-instrumented objects), so the note is
+# present on some distros and absent on others. -Wl,-z,ibt -Wl,-z,shstk makes it
+# deterministic. Enclave links filter this back out below, keeping trusted code
+# CET-free by design. The CVE-2020-0551 mitigation flavors compile with
+# -fcf-protection=none (no endbr), so the note must not be forced there - a binary
+# advertising IBT/SHSTK without endbr would fault under IBT enforcement; gate on
+# the same MITIGATION_RET condition that governs CET_FLAGS above.
+ifneq ($(MITIGATION_RET), 1)
+COMMON_LDFLAGS += $(CET_LDFLAGS)
+endif
+
 # Compiler and linker options for an Enclave
 #
 # We are using '--export-dynamic' so that `g_global_data_sim' etc.
@@ -273,7 +296,7 @@ ENCLAVE_CFLAGS   = -ffreestanding -nostdinc -fvisibility=hidden -fpie -fno-stric
 ENCLAVE_CXXFLAGS = $(ENCLAVE_CFLAGS) -nostdinc++
 # Enclaves cannot link libgcov, so --coverage never belongs here even when the
 # untrusted part of the same build is instrumented.
-ENCLAVE_LDFLAGS  = $(ENC_LDFLAGS) $(filter-out --coverage,$(COMMON_LDFLAGS)) -Wl,-Bstatic -Wl,-Bsymbolic -Wl,--no-undefined \
+ENCLAVE_LDFLAGS  = $(ENC_LDFLAGS) $(filter-out --coverage $(CET_LDFLAGS),$(COMMON_LDFLAGS)) -Wl,-Bstatic -Wl,-Bsymbolic -Wl,--no-undefined \
                    -Wl,-pie,-eenclave_entry -Wl,--export-dynamic  \
                    -Wl,--defsym,__ImageBase=0
 
