@@ -187,6 +187,13 @@ generate_cmd_script()
 #!/usr/bin/env bash
 
 . ~/.bash_profile
+while IFS= read -r -d '' git_file; do
+    worktree="\${git_file%/.git}"
+    git config --global --add safe.directory "\$worktree"
+    if [ -e "$mount_dir/sdk/.git" ]; then
+        git config --global --add safe.directory "$mount_dir/sdk\${worktree#"$mount_dir/sgx"}"
+    fi
+done < <(find "$mount_dir/sgx" -name .git -print0 -prune)
 nix-shell ~/shell.nix --run "$mount_dir/$start_script $build_type"
 
 EOF
@@ -260,9 +267,9 @@ mkdir -p "$code_dir/out"
 ######################################################
 # Step 2: Build docker image and launch the container(s)
 ######################################################
-# Check if the image already exists. If not, build the docker image
-set +e && docker image inspect sgx.build.env:latest > /dev/null 2>&1 && set -e
-if [ $? != 0 ]; then
+# Check if the image already exists. If not, build the docker image. Keep
+# errexit enabled: a failed SDK/IPP pass must not fall through to the AE pass.
+if ! docker image inspect sgx.build.env:latest > /dev/null 2>&1; then
     docker build -t sgx.build.env --build-arg https_proxy=$https_proxy \
               --build-arg http_proxy=$http_proxy -f $script_dir/Dockerfile .
 fi
@@ -292,8 +299,11 @@ run_sdk_ipp_pass()
 {
     local sdk_type="$1"
     generate_cmd_script "$code_dir/cmd_sdk.sh" "start_build.sh" "$sdk_type"
+    # Preserve the worktree path recorded in the SDK submodule metadata.
     docker run "${DOCKER_RUN_ARGS[@]}" \
         -v "$code_dir/sgx/sdk:$mount_dir/sgx" \
+        -v "$code_dir/sgx/sdk:$mount_dir/sdk" \
+        -v "$code_dir/sgx/.git:$mount_dir/.git" \
         -v "$code_dir/out:$mount_dir/out" \
         -v "$code_dir/start_build_sdk.sh:$mount_dir/start_build.sh" \
         -v "$code_dir/cmd_sdk.sh:$mount_dir/cmd.sh" \
