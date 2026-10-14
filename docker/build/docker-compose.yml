@@ -7,7 +7,7 @@
 # Modern in-kernel driver (kernel 5.11+): uses /dev/sgx_enclave and /dev/sgx_provision.
 #
 
-# version kept for docker-compose < 1.27.0 (Debian 10, Ubuntu 20.04, RHEL 8); ignored by Compose v2.
+# Kept for docker-compose versions before 1.27.0; ignored by Compose v2.
 version: '3'
 
 # SGX_GID / SGX_PRV_GID are exported by build_compose_run.sh (host group GIDs are

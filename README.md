@@ -133,7 +133,7 @@ The following Linux\* distributions are supported for both building and installi
 - SUSE Linux Enterprise Server\* (64-bit): 15 SP7, 16
 - Anolis\* OS (64-bit): 8.10
 - Azure\* Linux (64-bit): 3.0
-- Debian\* (64-bit): 10, 12, 13
+- Debian\* (64-bit): 12, 13
 
 
 Building
@@ -148,9 +148,22 @@ Building
   ```
   The full per-distribution list is in the [SDK repository](https://github.com/intel/confidential-computing.sgx.sdk#prerequisites).
 
+  > <details>
+  >
+  > <summary><b>GNU <code>binutils</code> requirement</b></summary>
+  >
+  > Starting with version [**2.31**](https://github.com/intel/confidential-computing.sgx/releases/tag/sgx_2.31), the build no longer downloads the patched prebuilt GNU `binutils` toolset (`as`, `ld`, `objdump`, `ar`, `ranlib`, and `objcopy`).
+  > The toolchains supplied by all [supported operating systems](#supported-operating-systems) have been validated with the GNU assembler options (`-mlfence-after-load`, `-mlfence-before-indirect-branch`, and `-mlfence-before-ret`) required by the `CVE-2020-0551` mitigation builds.
+  > Before building the mitigation variants, `make` probes the compiler-selected assemblers and reports an early configuration error if these options are unavailable.
+  >
+  > Debian 10 was the last supported platform that required the prebuilt toolset.
+  > The [last published package of patched GNU `binutils`](https://download.01.org/intel-sgx/sgx-linux/2.30.1/as.ld.objdump.r4.tar.gz) remains available for legacy operating systems.
+  >
+  > </details>
+
 - Install the additional tools required to build the Intel&reg; SGX PSW:
   1)  System libraries and build tools — install the packages for your distribution:
-      * On Debian 10, Debian 12, Debian 13, Ubuntu 22.04, Ubuntu 24.04, and Ubuntu 26.04:
+      * On Debian 12, Debian 13, Ubuntu 22.04, Ubuntu 24.04, and Ubuntu 26.04:
         ```bash
         sudo apt-get install libssl-dev libcurl4-openssl-dev protobuf-compiler \
             libprotobuf-dev debhelper cmake reprepro unzip pkgconf libboost-dev \
@@ -224,13 +237,6 @@ Building
   > make distclean
   > ```
 
-- *(Debian 10 only)* The system `binutils` on Debian 10 lacks mitigation options support. Copy the patched tools downloaded by `make preparation` to `/usr/local/bin`:
-  ```bash
-  sudo cp external/toolset/debian10/* /usr/local/bin
-  ```
-  Repeat after any update to ensure the latest versions are used.
-
-
 ### Build the Intel&reg; SGX SDK
 The Intel&reg; SGX SDK is maintained in the [confidential-computing.sgx.sdk](https://github.com/intel/confidential-computing.sgx.sdk) repository and vendored here as the `sdk` submodule. If you prefer to build everything in one place, it can be built from this repository:
 ```bash
@@ -281,7 +287,7 @@ The Intel&reg; SGX Platform Software (PSW) covers the following components built
 
   For packaging, run the command matching your package format:
 
-  * **DEB-based systems** (Ubuntu 22.04/24.04/26.04, Debian 10/12):
+  * **DEB-based systems** (Ubuntu 22.04/24.04/26.04, Debian 12/13):
     ```bash
     make deb_psw_pkg
     ```
@@ -311,10 +317,6 @@ The Intel&reg; SGX Platform Software (PSW) covers the following components built
     > make deb_psw_pkg DEBUG=1
     > ```
 
-    > **Debian 10 only**: the default `PATH` may not include `/sbin` — add it before building:
-    > ```bash
-    > export PATH=$PATH:/sbin
-    > ```
   * **RPM-based systems** (RHEL 9.6/9.8/10.0/10.2, CentOS Stream 9/10, Anolis OS 8.10, SLES 15 SP7/16):
     ```bash
     make rpm_psw_pkg

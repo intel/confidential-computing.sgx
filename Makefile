@@ -252,7 +252,7 @@ deb_pcs_client_tool:
 .PHONY: deb_tee_poe_tools
 ifeq ($(DISTR_ID)$(DISTR_VER),debian10)
 deb_tee_poe_tools:
-	echo "Skip POE tools in debian 10"
+	@echo "Skip POE tools on unsupported Debian 10"
 else
 deb_tee_poe_tools:
 	$(MAKE) -C external/dcap_source PoeTools_deb
@@ -640,7 +640,8 @@ distclean:
 	$(MAKE) clean
 	# Cleanup
 	$(RM) -r 'Intel redistributable binary.txt' Master_EULA_for_Intel_Sw_Development_Products.pdf redist.txt
-	$(RM) -rf external/toolset psw/ae/data/prebuilt/lib*.so psw/ae/data/prebuilt/README.md
+	$(RM) -rf external/toolset
+	$(RM) -rf psw/ae/data/prebuilt/lib*.so psw/ae/data/prebuilt/README.md
 	$(RM) -rf external/dcap_source/QuoteGeneration/psw/ae/data/prebuilt/
 	$(RM) -rf external/dcap_source/QuoteGeneration/'Intel redistributable binary.txt'
 	$(RM) -rf external/dcap_source/QuoteVerification/sgxssl/

@@ -8,24 +8,15 @@ top_dir=`dirname $0`
 out_dir=$top_dir
 VERSION=2.30
 ae_file_name=prebuilt_ae_${VERSION}.tar.gz
-binutils_file_name=as.ld.objdump.r4.tar.gz
 checksum_file=SHA256SUM_prebuilt_${VERSION}.cfg
 server_url_path=https://download.01.org/intel-sgx/sgx-linux/${VERSION}
 server_ae_url=$server_url_path/$ae_file_name
-server_binutils_url=$server_url_path/$binutils_file_name
 server_checksum_url=$server_url_path/$checksum_file
 
 rm -f $out_dir/$ae_file_name
 wget $server_ae_url -P $out_dir
 if [ $? -ne 0 ]; then
     echo "Fail to download file $server_ae_url"
-    exit -1
-fi
-
-rm -f $out_dir/$binutils_file_name
-wget $server_binutils_url -P $out_dir
-if [ $? -ne 0 ]; then
-    echo "Fail to download file $server_binutils_url"
     exit -1
 fi
 
@@ -46,9 +37,7 @@ if [ $? -ne 0 ]; then
 fi
 
 tar -zxf $ae_file_name
-tar -zxf $binutils_file_name
 rm -f $ae_file_name
 rm -f $checksum_file
-rm -f $binutils_file_name
 
 popd
