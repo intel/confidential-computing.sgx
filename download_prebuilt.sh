@@ -6,7 +6,7 @@
 
 top_dir=`dirname $0`
 out_dir=$top_dir
-VERSION=2.30
+VERSION=2.31
 ae_file_name=prebuilt_ae_${VERSION}.tar.gz
 checksum_file=SHA256SUM_prebuilt_${VERSION}.cfg
 server_url_path=https://download.01.org/intel-sgx/sgx-linux/${VERSION}
