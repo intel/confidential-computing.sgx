@@ -31,6 +31,16 @@
 
 include installConfig
 
+# TOMBSTONE: the top-level Makefile.psw_tdx wrapper and the one-spec RPM
+# packaging (linux/installer/rpm/psw-tdx/, BOM_source/) have been removed;
+# they were not built or published by Intel. Supported use is building via
+# the top-level Makefile, then invoking this Makefile's `install` target:
+#   make -I linux/installer/common/psw-tdx \
+#        -f linux/installer/common/psw-tdx/Makefile \
+#        SRCDIR=. DESTDIR=<vroot> install
+# psw-dcap and psw-tdx are meant to be applied one after another into the
+# same DESTDIR.
+
 ACQUIRE_PSW_VERSION = $(shell awk  \
                      '$$2 ~ /$1/ { print substr($$3, 2, length($$3) - 2); }' \
                      $(SRCDIR)/common/inc/internal/se_version.h)
