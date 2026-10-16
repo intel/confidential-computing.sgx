@@ -18,7 +18,7 @@
 #define UAE_SERVICE_VERSION       "2.3.225.0"
 #define QUOTE_EX_VERSION          "1.1.127.0"
 
-#define PCE_VERSION               "1.27.100.1"
+#define PCE_VERSION               "1.28.100.1"
 
 // Minimum AE wrapper (libsgx-qe3-logic, libsgx-pce-logic) version required by SGX packages.
 #define MIN_AE_WRAPPER_VERSION  "1.28"
