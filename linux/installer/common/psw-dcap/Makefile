@@ -338,7 +338,7 @@ install_$(POE_GEN_TOOL_PACKAGE): pre_$(POE_GEN_TOOL_PACKAGE) | $(PACKAGE_ROOT_PA
 	poe_source="$|/$(POE_GEN_TOOL_PACKAGE)"; \
 	poe_dest="$(DESTDIR)/$(POE_GEN_TOOL_PACKAGE)"; \
 	poe_install_path="$$poe_dest$(SGX_INSTALL_PATH)/$(POE_GEN_TOOL_INSTALL_DIR)"; \
-	poe_config_path="$$poe_dest/$(ETC_DIR)/opt/intel/$(POE_GEN_TOOL_PACKAGE)"; \
+	poe_config_path="$$poe_dest/$(ETC_DIR)/opt/intel/$(POE_GEN_TOOL_INSTALL_DIR)"; \
 	install -d "$$poe_install_path"; \
 	cp -fr "$$poe_source"/* "$$poe_install_path"; \
 	install -d "$$poe_config_path"; \
@@ -350,7 +350,7 @@ install_$(POE_EVAL_TOOL_PACKAGE): pre_$(POE_EVAL_TOOL_PACKAGE) | $(PACKAGE_ROOT_
 	poe_source="$|/$(POE_EVAL_TOOL_PACKAGE)"; \
 	poe_dest="$(DESTDIR)/$(POE_EVAL_TOOL_PACKAGE)"; \
 	poe_install_path="$$poe_dest$(SGX_INSTALL_PATH)/$(POE_EVAL_TOOL_INSTALL_DIR)"; \
-	poe_config_path="$$poe_dest/$(ETC_DIR)/opt/intel/$(POE_EVAL_TOOL_PACKAGE)"; \
+	poe_config_path="$$poe_dest/$(ETC_DIR)/opt/intel/$(POE_EVAL_TOOL_INSTALL_DIR)"; \
 	install -d "$$poe_install_path"; \
 	cp -fr "$$poe_source"/* "$$poe_install_path"; \
 	install -d "$$poe_config_path"; \

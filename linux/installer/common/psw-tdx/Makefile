@@ -87,6 +87,10 @@ USR_INC_PATH=/usr/$(INC_DIR)
 # Support systemd by default(for Fedora build environment)
 QGSD_CONF=qgsd.service
 QGSD_CONF_DEL=qgsd.conf
+# qgsd state directory and TDX quote-generation sample location, as in DCAP's tdx-qgs and
+# libtdx-attest installers (the layout the RPM/DEB packages ship).
+QGSD_VAR_OPT_PATH=/var/opt/qgsd
+TDX_ATTEST_SAMPLE_PATH=/opt/intel/tdx-quote-generation-sample
 QGSD_CONF_PATH=$(if $(wildcard /lib/systemd/system/.),/lib/systemd/system,/usr/lib/systemd/system)
 
 PCCS_CONF=pccs.service
@@ -183,6 +187,7 @@ PHONY+=$(foreach PKG,$(ALL_PKGS),post_$(PKG))
 
 PHONY+=install_$(TDX_QGS_PACKAGE)
 install_$(TDX_QGS_PACKAGE): $(foreach PKG,$(TDX_QGS_PKGS),post_$(PKG))
+	install -d $(shell readlink -m $(DESTDIR)/$(TDX_QGS_PACKAGE)/$(QGSD_VAR_OPT_PATH))
 	install -d $(shell readlink -m $(DESTDIR)/$(TDX_QGS_PACKAGE)/$(QGSD_CONF_PATH))
 	sed -e "s:@qgs_folder@:$(TDX_QGS_PACKAGE_PATH)/$(TDX_QGS_PACKAGE):"                       \
 		$(DESTDIR)/$(TDX_QGS_PACKAGE)/$(TDX_QGS_PACKAGE_PATH)/$(TDX_QGS_PACKAGE)/$(QGSD_CONF) \
@@ -284,9 +289,11 @@ install_dev_lib: install_enclave_runtime_dev $(foreach PKG,$(DEV_LIB_PKGS),post_
 	ln -fs libmpa_uefi.so.$(RAU_MAJOR_VER) libmpa_uefi.so
 	cd $(shell readlink -m $(DESTDIR)/$(TDX_LOGIC_PACKAGE)/$(USR_LIB_PATH))     && \
 	mv libsgx_tdx_logic.so libsgx_tdx_logic.so.$(TDX_LOGIC_FULL_VER)            && \
-	ln -fs libsgx_tdx_logic.so.$(TDX_LOGIC_FULL_VER) libsgx_tdx_logic.so.$(TDX_LOGIC_MAJOR_VER)
-	cd $(shell readlink -m $(DESTDIR)/$(TDX_LOGIC_DEV_PACKAGE)/$(USR_LIB_PATH)) && \
+	ln -fs libsgx_tdx_logic.so.$(TDX_LOGIC_FULL_VER) libsgx_tdx_logic.so.$(TDX_LOGIC_MAJOR_VER) && \
 	ln -fs libsgx_tdx_logic.so.$(TDX_LOGIC_MAJOR_VER) libsgx_tdx_logic.so
+	# The libsgx-tdx-logic package ships the unversioned link itself (unlike most -devel
+	# splits), leaving the -devel lib dir the header step created empty; drop it.
+	rmdir $(shell readlink -m $(DESTDIR)/$(TDX_LOGIC_DEV_PACKAGE)/$(USR_LIB_PATH))
 	cd $(shell readlink -m $(DESTDIR)/$(PCE_LOGIC_PACKAGE)/$(USR_LIB_PATH))     && \
 	mv libsgx_pce_logic.so libsgx_pce_logic.so.$(PCE_LOGIC_FULL_VER)            && \
 	ln -fs libsgx_pce_logic.so.$(PCE_LOGIC_FULL_VER) libsgx_pce_logic.so.$(RAN_MAJOR_VER)
@@ -295,8 +302,11 @@ install_dev_lib: install_enclave_runtime_dev $(foreach PKG,$(DEV_LIB_PKGS),post_
 	cd $(shell readlink -m $(DESTDIR)/$(TDX_ATTEST_PACKAGE)/$(USR_LIB_PATH))      && \
 	mv libtdx_attest.so libtdx_attest.so.$(RAN_FULL_VER)                          && \
 	ln -fs libtdx_attest.so.$(RAN_FULL_VER) libtdx_attest.so.$(RAN_MAJOR_VER)
-	cd $(shell readlink -m $(DESTDIR)/$(TDX_ATTEST_PACKAGE)/$(USR_LIB_PATH)) && \
+	cd $(shell readlink -m $(DESTDIR)/$(TDX_ATTEST_DEV_PACKAGE)/$(USR_LIB_PATH)) && \
 	ln -fs libtdx_attest.so.$(RAN_MAJOR_VER) libtdx_attest.so
+	install -d $(shell readlink -m $(DESTDIR)/$(TDX_ATTEST_DEV_PACKAGE)/$(TDX_ATTEST_SAMPLE_PATH))         && \
+	mv $(DESTDIR)/$(TDX_ATTEST_DEV_PACKAGE)/sample/* $(DESTDIR)/$(TDX_ATTEST_DEV_PACKAGE)/$(TDX_ATTEST_SAMPLE_PATH) && \
+	rmdir $(DESTDIR)/$(TDX_ATTEST_DEV_PACKAGE)/sample
 
 PHONY+=install
 install: install_$(TDX_QGS_PACKAGE)          \
