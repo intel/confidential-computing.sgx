@@ -6,7 +6,7 @@
 
 include buildenv.mk
 
-.PHONY: all tips preparation preparation_dcap preparation_sdk dcap_prebuilts psw enclave_runtime sdk sdk_no_mitigation sdk_install_pkg_no_mitigation sdk_install_pkg sdk_install_pkg_from_source servtd_attest servtd_attest_preparation ipp clean rebuild tdx
+.PHONY: all tips preparation preparation_dcap preparation_sdk dcap_prebuilts check_mitigation_toolchain psw enclave_runtime sdk sdk_no_mitigation sdk_install_pkg_no_mitigation sdk_install_pkg sdk_install_pkg_from_source servtd_attest servtd_attest_preparation ipp clean rebuild tdx
 
 all: tips
 
@@ -51,6 +51,10 @@ preparation_sdk:
 
 dcap_prebuilts:
 	./download_prebuilt_dcap.sh
+
+check_mitigation_toolchain:
+	@./build-scripts/check-lvi-mitigation-toolchain.sh $(CC)
+	@./build-scripts/check-lvi-mitigation-toolchain.sh $(CXX)
 
 psw: enclave_runtime
 	$(MAKE) -C psw/
