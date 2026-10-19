@@ -304,14 +304,6 @@ ENCLAVE_LDFLAGS  = $(ENC_LDFLAGS) $(filter-out --coverage $(CET_LDFLAGS),$(COMMO
 ENCLAVE_CFLAGS += $(MITIGATION_CFLAGS)
 ENCLAVE_ASFLAGS = $(MITIGATION_ASFLAGS)
 
-# We have below choices as to the crypto lib used in the SDK (passed-on to the SDK build)
-#   crypto - SGXSSL (0), IPP crypto (1) [default]
-#
-# See: sdk/buildenv.mk for details.
-
-# Default: IPP crypto + open sourced string + open sourced math (1). Set USE_OPT_LIBS=0 to use SGXSSL.
-USE_OPT_LIBS ?= 1
-
 IPP_SUBDIR = no_mitigation
 ifeq ($(MITIGATION-CVE-2020-0551), LOAD)
     IPP_SUBDIR = cve_2020_0551_load

@@ -56,10 +56,7 @@ The Linux\* Intel&reg; SGX software stack is comprised of the Intel&reg; SGX dri
 The [intel-device-plugins-for-kubernetes](https://github.com/intel/intel-device-plugins-for-kubernetes) project enables users to run container applications running Intel&reg; SGX enclaves in Kubernetes clusters. It also gives instructions how to set up ECDSA based attestation in a cluster.
 
 
-The [intel-sgx-ssl](https://github.com/intel/intel-sgx-ssl) project provides a full-strength general purpose cryptography library for Intel&reg; SGX enclave applications. It is based on the underlying OpenSSL* Open Source project.
-
-- Intel&reg; SGX SDK provides a [build combination](https://github.com/intel/confidential-computing.sgx.sdk#build-the-intel-sgx-sdk) to build out a SGXSSL-based SDK.
-- Users can also use this cryptography library in SGX enclave applications separately.
+The [intel-sgx-ssl](https://github.com/intel/intel-sgx-ssl) project provides a full-strength general purpose cryptography library for Intel&reg; SGX enclave applications. It is based on the underlying OpenSSL* Open Source project. Users may choose to link it into an enclave independently of the Intel&reg; SGX SDK.
 
 The [Intel&reg; SGX Data Center Attestation Primitives (DCAP)](https://github.com/intel/confidential-computing.tee.dcap) project provides libraries and tools for ECDSA-based remote attestation targeted for data centers, cloud service providers, and enterprises, including the Quoting Library, PCK Certificate Caching Service (PCCS), Quote Verification Library, and more.
 
@@ -243,7 +240,7 @@ The Intel&reg; SGX SDK is maintained in the [confidential-computing.sgx.sdk](htt
 make sdk              # LOAD + CF + no-mitigation passes (sdk_install_pkg runs this automatically)
 make sdk_install_pkg  # bundles all three variants into one .bin installer
 ```
-For build flavors (`USE_OPT_LIBS`, `DEBUG`, `make sdk_install_pkg_no_mitigation`), see the [SDK repository README](sdk/README.md#build-the-intel-sgx-sdk).
+For build flavors (`DEBUG`, `make sdk_install_pkg_no_mitigation`), see the [SDK repository README](sdk/README.md#build-the-intel-sgx-sdk).
 
 ### Build the Intel&reg; SGX PSW
 The Intel&reg; SGX Platform Software (PSW) covers the following components built from this repository:
