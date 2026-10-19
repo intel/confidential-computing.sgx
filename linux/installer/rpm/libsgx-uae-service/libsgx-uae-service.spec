@@ -53,6 +53,14 @@ done
 
 %changelog
 * @date@ Intel Confidential Computing Team <confidential.computing@intel.com> - @version@-1
+- Release v2.31
+  See https://github.com/intel/confidential-computing.sgx/releases/tag/sgx_2.31 for full release notes.
+
+* Thu Aug 13 2026 Intel Confidential Computing Team <confidential.computing@intel.com> - 2.30.101.1-1
+- Release v2.30.1
+  See https://github.com/intel/confidential-computing.sgx/releases/tag/sgx_2.30.1 for full release notes.
+
+* Fri Jul 31 2026 Intel Confidential Computing Team <confidential.computing@intel.com> - 2.30.100.1-1
 - Release v2.30
   See https://github.com/intel/confidential-computing.sgx/releases/tag/sgx_2.30 for full release notes.
 
