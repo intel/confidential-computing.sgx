@@ -89,6 +89,11 @@ QGSD_CONF=qgsd.service
 QGSD_CONF_DEL=qgsd.conf
 # qgsd state directory and TDX quote-generation sample location, as in DCAP's tdx-qgs and
 # libtdx-attest installers (the layout the RPM/DEB packages ship).
+# Note for distribution packagers: earlier versions installed the sample to <destdir-root>/sample/
+# and did not create /var/opt/qgsd. Packaging that removed "sample" by name and then rmdir's
+# opt/intel or var/opt needs, for example:
+#   rm -rf <destdir-root>/opt/intel/tdx-quote-generation-sample   (previously: <destdir-root>/sample)
+#   rm -rf <destdir-root>/var/opt/qgsd
 QGSD_VAR_OPT_PATH=/var/opt/qgsd
 TDX_ATTEST_SAMPLE_PATH=/opt/intel/tdx-quote-generation-sample
 QGSD_CONF_PATH=$(if $(wildcard /lib/systemd/system/.),/lib/systemd/system,/usr/lib/systemd/system)
