@@ -232,16 +232,6 @@ endif
 endif
 
 ifeq ($(MITIGATION_ASM), 1)
-ifneq ($(filter-out clean distclean,$(or $(MAKECMDGOALS),all)),)
-    mitigation_toolchain_check := $(shell $(ROOT_DIR)/build-scripts/check-lvi-mitigation-toolchain.sh $(CC) >&2)
-ifneq ($(.SHELLSTATUS),0)
-    $(error SGX LVI mitigation toolchain check failed for CC=$(CC))
-endif
-    mitigation_toolchain_check := $(shell $(ROOT_DIR)/build-scripts/check-lvi-mitigation-toolchain.sh $(CXX) >&2)
-ifneq ($(.SHELLSTATUS),0)
-    $(error SGX LVI mitigation toolchain check failed for CXX=$(CXX))
-endif
-endif
     MITIGATION_ASFLAGS += -fno-plt
 ifeq ($(MITIGATION_AFTERLOAD), 1)
     MITIGATION_ASFLAGS += -Wa,-mlfence-after-load=yes -Wa,-mlfence-before-indirect-branch=memory

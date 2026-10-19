@@ -65,7 +65,7 @@ enclave_runtime:
 sdk_no_mitigation:
 	$(MAKE) -C sdk/ sdk_no_mitigation SGX_SDK_VERSION=$(SGX_VERSION)
 
-sdk:
+sdk: check_mitigation_toolchain
 	$(MAKE) -C sdk/ sdk SGX_SDK_VERSION=$(SGX_VERSION)
 
 tdx:
@@ -87,7 +87,7 @@ servtd_attest_preparation:
 	./external/dcap_source/QuoteVerification/prepare_sgxssl.sh nobuild
 
 # IPP build proxied to the SDK submodule (IPP now lives SDK-side).
-ipp:
+ipp: check_mitigation_toolchain
 	$(MAKE) -C sdk/ ipp SGX_SDK_VERSION=$(SGX_VERSION)
 
 sdk_install_pkg_no_mitigation:
