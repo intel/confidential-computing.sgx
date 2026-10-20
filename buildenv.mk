@@ -79,9 +79,11 @@ NIPD := .nipd
 NIPRODT := .niprod
 CC ?= gcc
 
-CC_VERSION := $(shell $(CC) -dumpversion)
+# -dumpfullversion -dumpversion returns the full version on all GCC versions
+# (GCC >= 7 changed -dumpversion to only print the major number)
+CC_VERSION := $(shell $(CC) -dumpfullversion -dumpversion 2>/dev/null || $(CC) -dumpversion 2>/dev/null)
 CC_VERSION_MAJOR := $(shell echo $(CC_VERSION) | cut -f1 -d.)
-CC_VERSION_MINOR := $(shell echo $(CC_VERSION) | cut -f2 -d.)
+CC_VERSION_MINOR := $(shell echo $(CC_VERSION) | cut -s -f2 -d.)
 CC_NO_LESS_THAN_8 := $(shell [ $(CC_VERSION_MAJOR) -ge 8 ] && echo 1 || echo 0)
 CC_NO_LESS_THAN_12 := $(shell [ $(CC_VERSION_MAJOR) -ge 12 ] && echo 1 || echo 0)
 
