@@ -1,4 +1,4 @@
 DeliveryName	InstallName	FileCheckSum	FileFeature	FileOwner
 <deliverydir>/external/dcap_source/QuoteVerification/dcap_quoteverify/inc/sgx_dcap_root_key_id.h	<installdir>/include/sgx_dcap_root_key_id.h	0	main	STP
 <deliverydir>/external/dcap_source/QuoteVerification/dcap_quoteverify/inc/sgx_dcap_quoteverify.h	<installdir>/include/sgx_dcap_quoteverify.h	0	main	STP
-<deliverydir>/external/dcap_source/QuoteVerification/QAL/include/sgx_dcap_qal.h	<installdir>/include/sgx_dcap_qal.h	0	main	STP
+<deliverydir>/external/dcap_source/QuoteVerification/dcap_quoteverify/inc/sgx_dcap_qal.h	<installdir>/include/sgx_dcap_qal.h	0	main	STP
