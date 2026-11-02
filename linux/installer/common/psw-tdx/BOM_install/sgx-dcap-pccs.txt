@@ -1,4 +1,10 @@
 DeliveryName	InstallName	FileCheckSum	FileFeature	FileOwner
+<deliverydir>/external/dcap_source/QuoteGeneration/pccs/service/controllers/healthController.js	<installdir>/controllers/healthController.js	0	main	STP
+<deliverydir>/external/dcap_source/QuoteGeneration/pccs/service/dao/models/mysqlSslConfig.js	<installdir>/dao/models/mysqlSslConfig.js	0	main	STP
+<deliverydir>/external/dcap_source/QuoteGeneration/pccs/service/middleware/rejectUnexpectedBody.js	<installdir>/middleware/rejectUnexpectedBody.js	0	main	STP
+<deliverydir>/external/dcap_source/QuoteGeneration/pccs/service/pcs_client/proxy.js	<installdir>/pcs_client/proxy.js	0	main	STP
+<deliverydir>/external/dcap_source/QuoteGeneration/pccs/service/services/healthService.js	<installdir>/services/healthService.js	0	main	STP
+<deliverydir>/external/dcap_source/QuoteGeneration/pccs/service/utils/responseBody.js	<installdir>/utils/responseBody.js	0	main	STP
 <deliverydir>/external/dcap_source/QuoteGeneration/pccs/service/config/default.json	<installdir>/config/default.json	0	main	STP
 <deliverydir>/external/dcap_source/QuoteGeneration/pccs/service/config/production.json	<installdir>/config/production.json	0	main	STP
 <deliverydir>/external/dcap_source/QuoteGeneration/pccs/service/constants/index.js	<installdir>/constants/index.js	0	main	STP
