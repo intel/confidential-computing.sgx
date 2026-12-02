@@ -32,6 +32,16 @@ CXXFLAGS += -fpie
 CFLAGS += -fpie
 CFLAGS := $(filter-out -Werror, $(CFLAGS))
 
+# NOTE: COMMON_LDFLAGS carries CET_LDFLAGS (-Wl,-z,ibt -Wl,-z,shstk, see
+# buildenv.mk), so aesm_service and libipc.so advertise IBT/SHSTK although
+# source/core (including ipc) compiles with -fcf-protection=none (no ENDBR).
+# AESM is meant to stay CET-off: glibc refuses to dlopen plugins built without
+# CET, such as a third-party quote provider library, into a process running
+# with shadow stack ("rebuild shared object with SHSTK support enabled"). Linux
+# does not enforce IBT in user space, so the missing ENDBR has no runtime
+# effect; where shadow stack is enabled, opt AESM out with
+# GLIBC_TUNABLES=glibc.cpu.hwcaps=-SHSTK. A follow-up change keeps CET_LDFLAGS
+# off the AESM links.
 AESM_CONFIG += -DCMAKE_C_FLAGS="$(CFLAGS)" -DCMAKE_CXX_FLAGS="$(CXXFLAGS)" 	\
 				-DCMAKE_EXE_LINKER_FLAGS="$(COMMON_LDFLAGS) -pie"			\
                	-DCMAKE_SHARED_LINKER_FLAGS="$(COMMON_LDFLAGS)"
